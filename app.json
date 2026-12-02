@@ -1,24 +1,20 @@
 {
   "expo": {
-    "name": "Zadachnik",
-    "slug": "Zadachnik",
+    "name": "ZEHORI",
+    "slug": "Zehori",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "icon": "./assets/logo.png",
     "android": {
+      "package": "com.immortalitygg.zehori",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#050811"
       }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "extra": {
+      "eas": {
+        "projectId": "6bbd1ee1-1669-4583-bac8-614a6e1dc5e3"
+      }
     }
   }
 }
