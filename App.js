@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  StyleSheet, Text, View, TextInput, TouchableOpacity, Image,
+  StyleSheet, Text, View, TextInput, TouchableOpacity, Image, Dimensions,
   FlatList, Modal, SafeAreaView, PanResponder, StatusBar, ScrollView, Animated
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -825,7 +825,7 @@ export default function App() {
         </View>
       </Modal>
 
-      <Modal visible={onboardingVisible} animationType="fade" transparent>
+      <Modal visible={!showSplash && onboardingVisible} animationType="fade" transparent>
         <View style={styles.statsOverlay}>
           <View style={styles.statsBox}>
             <Text style={{ fontSize: 42, textAlign: 'center', marginBottom: 10 }}>
@@ -875,17 +875,32 @@ export default function App() {
           </View>
         </View>
       </Modal>
-                <Modal visible={showSplash} animationType="fade" transparent={false}>
-  <View style={{ flex: 1, backgroundColor: '#050811', justifyContent: 'center', alignItems: 'center' }}>
-    <Image
-      source={require('./assets/logo.png')}
-      style={{ width: 150, height: 150, borderRadius: 34, marginBottom: 16 }}
-    />
-    <Text style={styles.splashTitle}>ZEHORI</Text>
-    <Text style={styles.splashSub}>Твоя вселенная задач</Text>
-  </View>
-</Modal>  
-    </SafeAreaView>
+                  {showSplash && (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: Dimensions.get('window').width,
+            height: Dimensions.get('window').height,
+            backgroundColor: '#050811',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 99999,
+            elevation: 999,
+            opacity: splashOpacity,
+          }}
+        >
+          <Image
+            source={require('./assets/logo.png')}
+            style={{ width: 150, height: 150, borderRadius: 34, marginBottom: 16 }}
+          />
+          <Text style={styles.splashTitle}>ZEHORI</Text>
+          <Text style={styles.splashSub}>Твоя вселенная задач</Text>
+        </Animated.View>
+      )}
+</SafeAreaView>
   );
 }
 const styles = StyleSheet.create({
